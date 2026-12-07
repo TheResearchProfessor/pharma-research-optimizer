@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pharma-research-optimizer"
+version = "0.1.0"
+description = "Reproducible research tools for formulation, rheology, release and statistics"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<3", "scipy>=1.13,<2", "statsmodels>=0.14,<0.15", "matplotlib>=3.8,<4", "openpyxl>=3.1,<4"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40,<2"]
+dev = ["pytest>=8,<9", "pytest-cov>=5,<7", "ruff>=0.9,<1", "build>=1.2,<2", "nbformat>=5,<6", "nbclient>=0.10,<1", "ipykernel>=6,<7"]
+
+[project.scripts]
+pharma = "pharma_optimizer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

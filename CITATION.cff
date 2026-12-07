@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the software version and the scientific methods separately."
+type: software
+title: PHARMA-RESEARCH-OPTIMIZER
+version: 0.1.0
+date-released: '2026-12-07'
+authors:
+  - name: PHARMA-RESEARCH-OPTIMIZER contributors
+license: MIT
+abstract: "A Python toolkit and local dashboard for pharmaceutical formulation research. Computationally tested core release; not independently laboratory validated."

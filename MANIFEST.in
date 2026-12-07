@@ -1,0 +1,11 @@
+include LICENSE CITATION.cff CHANGELOG.md CONTRIBUTING.md requirements.txt
+include requirements-lock-windows-py312.txt .gitignore
+recursive-include .github *.yml
+recursive-include app *.py
+recursive-include data *.csv *.md
+recursive-include docs *.md *.png
+recursive-include examples *.py
+recursive-include notebooks *.ipynb
+recursive-include scripts *.py
+recursive-include templates *.csv *.md
+recursive-include tests *.py

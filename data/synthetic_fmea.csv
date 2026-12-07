@@ -1,0 +1,4 @@
+failure_mode,severity,occurrence,detection,rationale
+Aggregation,8,4,3,Synthetic scoring example
+Low loading,7,3,4,Synthetic scoring example
+Viscosity drift,6,5,3,Synthetic scoring example
