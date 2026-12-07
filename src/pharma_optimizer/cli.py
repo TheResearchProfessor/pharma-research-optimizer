@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+from .data_quality import audit_table
 from .doe import box_behnken, central_composite, full_factorial, randomize
 from .io import read_table, report_json
 from .release import fit_release
@@ -11,6 +12,11 @@ from .release import fit_release
 def main(argv=None):
     parser = argparse.ArgumentParser(description="PHARMA-RESEARCH-OPTIMIZER: research analysis")
     commands = parser.add_subparsers(dest="command", required=True)
+    audit = commands.add_parser("audit", help="Nondestructive CSV/XLSX data-quality report")
+    audit.add_argument("input", type=Path)
+    audit.add_argument("--numeric", nargs="*", default=[])
+    audit.add_argument("--id-column")
+    audit.add_argument("--output", type=Path, required=True)
     design = commands.add_parser("doe", help="Generate coded design CSV")
     design.add_argument("--kind", choices=["factorial", "bbd", "ccd"], default="bbd")
     design.add_argument("--factors", type=int, default=3)
@@ -26,7 +32,18 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        if args.command == "doe":
+        if args.command == "audit":
+            frame = read_table(args.input)
+            result = audit_table(frame, numeric_columns=args.numeric, id_column=args.id_column)
+            args.output.write_text(
+                report_json(
+                    result,
+                    {"numeric_columns": args.numeric, "id_column": args.id_column},
+                    args.input.read_bytes(),
+                ),
+                encoding="utf-8",
+            )
+        elif args.command == "doe":
             fun = {"factorial": full_factorial, "bbd": box_behnken, "ccd": central_composite}[
                 args.kind
             ]

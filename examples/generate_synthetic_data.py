@@ -15,6 +15,17 @@ def main():
     out = ROOT / "data"
     out.mkdir(exist_ok=True)
     rng = np.random.default_rng(20261207)
+    generic_rng = np.random.default_rng(20261208)
+    reference = np.linspace(0, 10, 24)
+    pd.DataFrame(
+        {
+            "sample_id": [f"S{i + 1:03d}" for i in range(24)],
+            "reference": reference,
+            "signal": 2 + 3 * reference + generic_rng.normal(0, 0.3, 24),
+            "measurement": generic_rng.normal(50, 5, 24),
+            "batch": ["A"] * 12 + ["B"] * 12,
+        }
+    ).to_csv(out / "synthetic_research.csv", index=False)
     design = box_behnken(3, centers=5)
     a, b, c = [design[col].to_numpy() for col in design]
     design["size_nm"] = (

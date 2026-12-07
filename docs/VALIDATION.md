@@ -1,4 +1,22 @@
-# Local computational verification — 2026-12-07
+# Computational verification — 2026-12-07
+
+## v0.2.0 research-essentials expansion
+
+The expanded local suite passes **98 tests** with **91% statement coverage**.
+All eleven notebooks execute successfully. The added research workflow exports a
+report containing input hashes and software versions. New checks cover dimensional
+conversion, temperature differences, data preservation, independent/paired power
+planning, stratified allocation, known calibration equations, correlated uncertainty,
+bootstrap reproducibility and multiplicity adjustments. Dashboard tests exercise
+all five new workspaces and their assumption gates.
+
+The Windows/Python 3.12 environment below was reused with no new analysis dependencies.
+This is computational verification, not independent scientific validation. The
+v0.1.0 GitHub Actions matrix passed all six Windows/Linux × Python 3.11/3.12/3.13 jobs
+in [run 47860768122](https://github.com/TheResearchProfessor/pharma-research-optimizer/actions/runs/47860768122).
+For the latest v0.2.0 hosted result, consult the repository's Actions tab.
+
+## Archived v0.1.0 local verification
 
 ## Environment
 

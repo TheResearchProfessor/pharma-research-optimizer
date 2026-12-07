@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools>=75", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pharma-research-optimizer"
-version = "0.1.0"
-description = "Reproducible research tools for formulation, rheology, release and statistics"
+version = "0.2.0"
+description = "Shared scientific research essentials with specialist pharmaceutical analysis"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = "MIT"

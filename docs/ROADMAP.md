@@ -1,5 +1,15 @@
 # Architecture and development roadmap
 
+## Shared research layer — implemented in v0.2.0
+
+Data quality, explicit unit conversion, linear calibration, first-order uncertainty,
+t-test power planning, balanced/stratified allocation, correlation, bootstrap intervals,
+multiplicity correction and environment-aware reports are now available. Five additional
+dashboard pages and notebooks make these methods accessible beyond pharmaceutics.
+See [Research Essentials](RESEARCH_ESSENTIALS.md) for applicability and limitations.
+Future extensions should be driven by concrete datasets and domain validation, not
+by a promise to implement every scientific field.
+
 ## Phase 1 — implemented core, v0.1.0
 
 `src/pharma_optimizer/` is the installable library. `app/` contains the Streamlit

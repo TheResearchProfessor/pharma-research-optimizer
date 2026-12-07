@@ -9,17 +9,21 @@ import streamlit as st
 from pharma_optimizer import __version__, doe, optimization, qbd, release, rheology, statistics
 from pharma_optimizer.io import read_table, report_json
 from pharma_optimizer.visualization import fit_figure
+from pharma_optimizer.workbench import PAGES, render_research
 
 ROOT = Path(__file__).resolve().parents[1]
-st.set_page_config(page_title="Pharma Research Optimizer", page_icon="🧪", layout="wide")
-st.title("PHARMA · Research Optimizer")
+st.set_page_config(
+    page_title="Research Essentials · Pharma Research Optimizer", page_icon="🧪", layout="wide"
+)
+st.title("Research Essentials + Pharmaceutical Research")
 st.caption(
-    f"Core research workbench · v{__version__} · Local analysis · Synthetic examples included"
+    f"Shared scientific methods · v{__version__} · Local analysis · Synthetic examples included"
 )
 page = st.sidebar.radio(
     "Workspace",
-    [
-        "Overview",
+    ["Overview"]
+    + PAGES
+    + [
         "DoE Laboratory",
         "Formulation Optimizer",
         "QbD Risk Assessment",
@@ -88,13 +92,20 @@ def display_fit(result, xlabel, ylabel, raw, settings):
 
 
 try:
-    if page == "Overview":
+    if page in PAGES:
+        render_research(page, ROOT)
+    elif page == "Overview":
         st.markdown("""### From experimental design to interpretable results
 Choose a workspace in the sidebar. Every analyzer starts with clearly labeled synthetic
 data so you can inspect the expected file structure before uploading your measurements.
 
 | Workspace | Working tools |
 |---|---|
+| Data Quality | Missing values, duplicates, numeric validity and exploratory outlier flags |
+| Unit Converter | Explicit compatible units and absolute/difference temperature handling |
+| Calibration & Uncertainty | Linear OLS calibration and covariance-based uncertainty propagation |
+| Study Planning | Explicit t-test power planning and seeded balanced allocation |
+| General Statistics | Pearson/Spearman, bootstrap intervals, Holm/BH multiplicity correction |
 | DoE Laboratory | Factorial, half fraction, Box–Behnken, CCD, simplex lattice |
 | Formulation Optimizer | Full quadratic regression, ANOVA, residuals, bounded desirability |
 | QbD Risk Assessment | FMEA scoring and transparent risk register |
@@ -106,7 +117,7 @@ The Python library also provides sampling correction, pointwise QbD screening,
 one-way ANOVA, Kruskal–Wallis and Tukey HSD. See `docs/METHODS.md` for assumptions.
 """)
         st.warning(
-            "Version 0.1 is computationally tested research software. It has not undergone independent laboratory or clinical validation."
+            "Research software with computational tests. It has not undergone independent laboratory or clinical validation."
         )
     elif page == "DoE Laboratory":
         st.header("Design your experiment")

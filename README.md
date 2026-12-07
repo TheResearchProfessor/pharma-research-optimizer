@@ -1,16 +1,34 @@
 # PHARMA-RESEARCH-OPTIMIZER
 
-**A Python library and local Streamlit workbench for formulation research.**
+**Shared scientific research essentials, with specialist pharmaceutical modules.**
 
-Design experiments, fit response surfaces, prioritize formulation risks, analyze
-hydrogel rheology and drug release, and run explicitly selected statistical tests.
-Version **0.1.0** delivers the six core modules with synthetic examples and tests.
+Check data quality, convert units, calibrate measurements, quantify uncertainty,
+plan studies and report reproducible statistical analyses. The same workbench
+also supports experimental design, formulation optimization, rheology and release.
+Version **0.2.0** adds tools useful across scientific disciplines while retaining
+the original pharmaceutical modules. The repository name remains unchanged.
 
 This is research software with computational verification, not independent
 laboratory validation or clinical/regulatory qualification. Predictions require
 experimental confirmation. All bundled datasets are **synthetic**.
 
-## Working modules
+## Shared research essentials
+
+| Workspace | Available now |
+|---|---|
+| Data Quality | Missing values, duplicates, invalid numeric data, range checks and IQR flags without changing data |
+| Unit Converter | Compatible physical units, concentrations and absolute/difference temperatures |
+| Calibration & Uncertainty | Linear calibration, forward prediction intervals, guarded inverse estimates, covariance propagation |
+| Study Planning | Two-sided t-test sample size, attrition inflation, seeded balanced/stratified allocation |
+| General Statistics | Pearson/Spearman correlation, IID bootstrap intervals, Holm/BH multiplicity correction |
+| Reproducible Reports | Input hash, settings, random seeds and Python/library versions in JSON |
+
+Useful in experimental and quantitative work across biology, chemistry, physics,
+materials, engineering, environmental and social research when the stated assumptions
+apply. This is not a claim to cover all specialist methods in every discipline.
+Start with [Research Essentials](docs/RESEARCH_ESSENTIALS.md) and notebooks 07–11.
+
+## Specialist and core modules
 
 | Module | Available now |
 |---|---|
@@ -48,7 +66,7 @@ environment. Broad supported ranges live in `pyproject.toml`.
 
 ## Workbench
 
-The sidebar opens **DoE Laboratory**, **Formulation Optimizer**, **QbD Risk Assessment**,
+The sidebar starts with shared research tools, followed by **DoE Laboratory**, **Formulation Optimizer**, **QbD Risk Assessment**,
 **Rheology Analyzer**, **Drug Release Kinetics**, or **Statistical Analysis**.
 
 1. Start with a synthetic example to inspect the required columns and units.
@@ -81,7 +99,7 @@ print(fit.parameters)  # k ~ 0.1 h^-1/2
 print(fit.observations)  # fitted values and residuals
 ```
 
-For response-surface optimization, see `notebooks/02_optimization.ipynb`. All six
+For response-surface optimization, see `notebooks/02_optimization.ipynb`. All eleven
 notebooks are practical, executable demonstrations. Review [methods, equations,
 units and references](docs/METHODS.md) before using measured data.
 
@@ -91,6 +109,7 @@ units and references](docs/METHODS.md) before using measured data.
 .\.venv\Scripts\pharma.exe doe --kind bbd --factors 3 --output analysis-output\design.csv
 .\.venv\Scripts\pharma.exe release data\synthetic_release.csv --model higuchi --time-unit h --output analysis-output\release.json
 .\.venv\Scripts\python.exe examples\core_workflow.py
+.\.venv\Scripts\python.exe examples\research_workflow.py
 ```
 
 The worked example saves RSM diagnostics, release and flow parameters, and four
@@ -131,7 +150,7 @@ app/                    Streamlit workbench
 tests/                  Numerical, input-validation and UI tests
 data/                   Clearly labeled synthetic inputs
 examples/               Data generation and end-to-end workflow
-notebooks/              Six core-module examples
+notebooks/              Eleven core and shared-research examples
 docs/                   Methods, roadmap, validation and publishing guide
 templates/              QbD and experimental records
 scripts/                Notebook execution

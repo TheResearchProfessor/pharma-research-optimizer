@@ -2,7 +2,9 @@
 
 import hashlib
 import json
+import platform
 from datetime import UTC, datetime
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import numpy as np
@@ -39,9 +41,16 @@ def _clean(value):
 
 def report_json(analysis, settings, input_bytes=None):
     """Settings and optional raw-file SHA256 are recorded; NaN/Inf become JSON null."""
+    dependencies = {}
+    for name in ("numpy", "scipy", "pandas", "statsmodels", "matplotlib", "openpyxl"):
+        try:
+            dependencies[name] = version(name)
+        except PackageNotFoundError:
+            dependencies[name] = "not installed"
     report = {
         "software": "pharma-research-optimizer",
         "version": __version__,
+        "environment": {"python": platform.python_version(), "dependencies": dependencies},
         "created_utc": datetime.now(UTC).isoformat(),
         "settings": settings,
         "input_sha256": hashlib.sha256(input_bytes).hexdigest()

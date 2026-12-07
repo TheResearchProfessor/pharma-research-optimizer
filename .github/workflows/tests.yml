@@ -21,5 +21,6 @@ jobs:
       - run: ruff format --check .
       - run: pytest --cov=pharma_optimizer --cov-report=term-missing
       - run: python examples/core_workflow.py
+      - run: python examples/research_workflow.py
       - run: python scripts/execute_notebooks.py
       - run: python -m build
